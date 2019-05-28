@@ -34,11 +34,11 @@ class grpcConan(ConanFile):
     _build_subfolder = "build_subfolder"
 
     def requirements(self):
-        self.requires.add("zlib/1.2.11@{}/{}".format(self.user, self.channel))
+        self.requires.add("zlib/1.2.11@conan/stable")
         self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.6.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protoc_installer/3.6.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("c-ares/1.15.0@{}/{}".format(self.user, self.channel))
+        self.requires.add("protobuf/3.6.1@bincrafters/stable")
+        self.requires.add("protoc_installer/3.6.1@bincrafters/stable")
+        self.requires.add("c-ares/1.15.0@conan/stable")
 
     def configure(self):
         if self.settings.os == "Windows" and self.settings.compiler == "Visual Studio":
