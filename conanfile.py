@@ -36,8 +36,8 @@ class grpcConan(ConanFile):
     def requirements(self):
         self.requires.add("zlib/1.2.11@{}/{}".format(self.user, self.channel))
         self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.6.1@bincrafters/stable")
-        self.requires.add("protoc_installer/3.6.1@bincrafters/stable")
+        self.requires.add("protobuf/3.6.1@{}/{}".format(self.user, self.channel))
+        self.requires.add("protoc_installer/3.6.1@{}/{}".format(self.user, self.channel))
         self.requires.add("c-ares/1.15.0@{}/{}".format(self.user, self.channel))
 
     def configure(self):
