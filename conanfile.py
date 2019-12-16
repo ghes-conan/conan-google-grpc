@@ -5,7 +5,7 @@ import os
 
 class grpcConan(ConanFile):
     name = "grpc"
-    version = "1.20.1"
+    version = "1.24.3"
     description = "Google's RPC library and framework."
     topics = ("conan", "grpc", "rpc")
     url = "https://github.com/inexorgame/conan-grpc"
@@ -36,8 +36,8 @@ class grpcConan(ConanFile):
     def requirements(self):
         self.requires.add("zlib/1.2.11@conan/stable")
         self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.6.1@bincrafters/stable")
-        self.requires.add("protoc_installer/3.6.1@bincrafters/stable")
+        self.requires.add("protobuf/3.9.1@bincrafters/stable")
+        self.requires.add("protoc_installer/3.9.1@bincrafters/stable")
         self.requires.add("c-ares/1.15.0@conan/stable")
 
     def configure(self):
@@ -48,7 +48,7 @@ class grpcConan(ConanFile):
                 raise ConanInvalidConfiguration("gRPC can only be built with Visual Studio 2015 or higher.")
 
     def source(self):
-        sha256 = "e1c0cee239b19069ba73657cbc20749eab18ffab0840eab51df82ac51d9a1aeb"
+        sha256 = "ae8c44cc90fb7803d34d3c6aedb98a0f40885e0adef5d9f6374027d228724375"
         tools.get("{}/archive/v{}.zip".format(self.homepage, self.version), sha256=sha256)
         extracted_dir = self.name + "-" + self.version
         os.rename(extracted_dir, self._source_subfolder)
